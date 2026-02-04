@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Todo App{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="/dashboard" class="brand">Todo App</a>
+    <div class="nav-links">
+        <span id="user-info" class="user-info">Loading...</span>
+        <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div id="todo-message" class="message hidden"></div>
+    
+    <div class="add-todo-form">
+        <h3>Add New Todo</h3>
+        <form id="add-todo-form">
+            <div class="form-row">
+                <input type="text" id="todo-title" placeholder="Title" required minlength="1" maxlength="100">
+                <input type="text" id="todo-description" placeholder="Description" required minlength="1" maxlength="500">
+                <button type="submit" class="btn btn-success">Add</button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="todo-header">
+        <h1>My Todos</h1>
+    </div>
+    
+    <ul id="todo-list" class="todo-list">
+        <!-- Todos will be loaded here -->
+    </ul>
+    
+    <div id="empty-state" class="empty-state hidden">
+        <p>No todos yet. Add your first todo above!</p>
+    </div>
+</div>
+{% endblock %}
